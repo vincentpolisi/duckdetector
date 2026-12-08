@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T22:22:38.883Z",
+  "generated_at": "2026-12-08T22:27:35.679Z",
   "measuring_since": "2026-07-12",
   "sla": {
     "committed": false,
@@ -62,7 +62,7 @@
       "id": "slack",
       "name": "Slack",
       "description": "Message interface — third party, outside our control",
-      "status": "degraded"
+      "status": "operational"
     }
   ],
   "history": [
