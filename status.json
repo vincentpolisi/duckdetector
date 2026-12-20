@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T17:00:28.008Z",
+  "generated_at": "2026-12-20T17:02:40.179Z",
   "measuring_since": "2026-07-12",
   "sla": {
     "committed": false,
@@ -48,7 +48,7 @@
       "id": "email-gateway",
       "name": "Email-to-SMS gateway",
       "description": "Email routed to a mobile number",
-      "status": "no_data"
+      "status": "operational"
     }
   ],
   "upstream": [
