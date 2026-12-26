@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T23:30:42.065Z",
+  "generated_at": "2026-12-26T00:30:34.415Z",
   "measuring_since": "2026-07-12",
   "sla": {
     "committed": false,
@@ -66,12 +66,6 @@
     }
   ],
   "history": [
-    {
-      "date": "2026-09-27",
-      "uptime": 100,
-      "state": "operational",
-      "incidents": 0
-    },
     {
       "date": "2026-09-28",
       "uptime": 100,
@@ -602,6 +596,12 @@
     },
     {
       "date": "2026-12-25",
+      "uptime": 100,
+      "state": "operational",
+      "incidents": 0
+    },
+    {
+      "date": "2026-12-26",
       "uptime": 100,
       "state": "operational",
       "incidents": 0
