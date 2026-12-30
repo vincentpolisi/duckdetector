@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Duck Detector — qwack! platform status</title>
-<meta name="description" content="Independent, off-cloud availability monitoring for the qwack! communications suite. Measured uptime, published openly.">
+<title>Duck Detector — twack! platform status</title>
+<meta name="description" content="Independent, off-cloud availability monitoring for the twack! communications suite. Measured uptime, published openly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="/assets/duck-detective.png">
@@ -49,7 +49,6 @@
   .hero { text-align:center; padding:7vh 0 2vh; }
   .duck {
     width:clamp(200px, 30vw, 290px); height:auto;
-     border-radius: 33px; 
     filter:drop-shadow(0 22px 46px rgba(0,0,0,0.6));
     animation:bob 5s ease-in-out infinite, fadeUp .9s ease both;
   }
@@ -169,6 +168,23 @@
   .cell h3 { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--duck); font-weight:700; margin-bottom:.55rem; }
   .cell p { font-size:.88rem; color:var(--muted); line-height:1.6; }
 
+  /* ---------- hero punchline + trademark + disclaimer ---------- */
+  .punchline {
+    font-weight:900; letter-spacing:-.01em; line-height:1.05;
+    font-size:clamp(1.3rem,4vw,2.15rem); margin-top:1rem;
+    animation:fadeUp .9s ease .26s both;
+  }
+  .punchline .dn { color:var(--duck); }
+  .tm { font-size:.42em; vertical-align:super; font-weight:700; letter-spacing:0; color:var(--muted); }
+  h1 .tm { color:rgba(253,244,249,.5); }
+  .tagline.mini { font-size:clamp(.85rem,2vw,1.05rem); color:var(--muted); margin-top:.55rem; }
+  .copyright { margin-top:1.15rem; font-size:.72rem; letter-spacing:.04em; color:var(--muted); line-height:1.6; }
+  .disclaimer {
+    max-width:62ch; margin:1rem auto 0; font-size:.68rem; line-height:1.65;
+    letter-spacing:.02em; color:rgba(253,244,249,.42); font-style:italic; text-transform:none;
+  }
+  .disclaimer .tm { font-style:normal; }
+
   footer {
     margin-top:6rem; padding:2.5rem 0 3rem; border-top:1px solid var(--line);
     text-align:center; font-size:.8rem; color:var(--muted); letter-spacing:.1em;
@@ -185,10 +201,12 @@
 
   <!-- ===== HERO ===== -->
   <header class="hero">
-    <img class="duck" src="assets/duck-detective.png" alt="Duck Detector — the qwack! platform watchduck">
+    <img class="duck" src="assets/duck-detective.png" alt="Duck Detector — the twack! platform watchdog">
     <p class="eyebrow">Independent availability monitoring</p>
-    <h1>duck detector<span class="bang">!</span></h1>
-    <p class="tagline">We watch the ducks. Somebody has to.</p>
+    <h1>duck detector<span class="bang">!</span><sup class="tm">™</sup></h1>
+    <p class="punchline">The real <span class="dn">“Down”</span> Detector</p>
+    <p class="tagline">Every duck 🦆 has down 🪽. Ours reports it — in real time.</p>
+    <p class="tagline mini">We watch the ducks 🦆🦆🦆🔍. Somebody has to.</p>
 
     <div class="banner nodata" id="banner">
       <span class="dot"></span>
@@ -315,8 +333,10 @@
   </section>
 
   <footer>
-    <div>Duck Detector — the <s>watchdog</s> <b>watchduck</b> for <a href="https://qwack.app">twack! · smack! · qwack! · sqwack!</a></div>
+    <div>Duck Detector<sup class="tm">™</sup> — the <s>watchdog</s> <b>watchduck</b> for <a href="https://qwack.app">twack!<sup class="tm">™</sup> · smack!<sup class="tm">™</sup> · qwack!<sup class="tm">™</sup> · sqwack!<sup class="tm">™</sup></a></div>
     <div class="suite">Built to be owned, not rented</div>
+    <div class="copyright">© 2026 Qwack, Inc. Duck Detector<sup class="tm">™</sup> and the qwack!<sup class="tm">™</sup> suite are trademarks of Qwack, Inc. All rights reserved.</div>
+    <p class="disclaimer">Duck Detector<sup class="tm">™</sup> is NOT affiliated with, endorsed by, or sponsored by Downdetector®. (But let’s be honest — they wish we were. 🦆😉) Downdetector® is a registered trademark of its respective owner; mentioned here purely as a tongue-in-cheek hat-tip.</p>
   </footer>
 
 </div>
@@ -344,10 +364,7 @@
     });
   }
   function fmtDate(iso) {
-    // Date-only strings (YYYY-MM-DD) parse as UTC midnight, which renders as the
-    // PREVIOUS day in any timezone behind UTC. Parse them as LOCAL instead.
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
-    var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(iso);
+    var d = new Date(iso);
     return isNaN(d) ? String(iso) : d.toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
   }
   function fmtTime(iso) {
@@ -507,7 +524,7 @@
     if (window.console) console.warn('Duck Detector: status feed error', err);
   }
 
-  fetch(STATUS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+  fetch(STATUS_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(renderAll)
     .catch(failClosed);
